@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Manoj AI Automation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#020617,#0f172a);
+    color:white;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px);
+}
+.logo{height:200px;}
+.brand{font-weight:600;font-size:20px;}
+
+/* HERO */
+.hero{
+    text-align:center;
+    padding:80px 20px;
+}
+.hero h2{
+    font-size:42px;
+}
+.hero span{
+    background:linear-gradient(45deg,#3b82f6,#06b6d4);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+.hero p{
+    color:#94a3b8;
+    margin-top:10px;
+}
+
+/* UPLOAD */
+.upload-box{
+    margin:40px auto;
+    width:350px;
+    padding:30px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(20px);
+    text-align:center;
+}
+input{
+    margin:15px 0;
+}
+button{
+    padding:12px 25px;
+    background:linear-gradient(45deg,#3b82f6,#06b6d4);
+    border:none;
+    color:white;
+    border-radius:25px;
+    cursor:pointer;
+}
+button:hover{transform:scale(1.05);}
+
+/* STATUS */
+.status{
+    margin-top:10px;
+    font-size:14px;
+    color:#22c55e;
+}
+
+/* FEATURES */
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+    padding:60px;
+}
+.card{
+    padding:25px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(20px);
+    transition:.3s;
+}
+.card:hover{
+    transform:translateY(-8px);
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    padding:30px;
+    color:#94a3b8;
+}
+
+/* WHATSAPP */
+.whatsapp{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25D366;
+    padding:15px 20px;
+    border-radius:50px;
+    color:white;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="brand">Manoj AI Automation</div>
+    <img src="logo.png" class="logo">
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <h2><span>AI + Python Automation</span></h2>
+    <p>Accurate • Fast • Error-Free Financial Processing</p>
+</section>
+
+<!-- UPLOAD SYSTEM -->
+<div class="upload-box">
+    <h3>Upload File for Demo</h3>
+    <input type="file" id="fileInput">
+    <br>
+    <button onclick="uploadFile()">Process File</button>
+    <div class="status" id="status"></div>
+</div>
+
+<!-- FEATURES -->
+<section class="features">
+
+<div class="card">
+<h3>📊 Sales vs Collection Reconciliation</h3>
+<p>Automated matching with mismatch detection.</p>
+</div>
+
+<div class="card">
+<h3>💳 Tender Reconciliation</h3>
+<p>Validate cash, card, and digital payments.</p>
+</div>
+
+<div class="card">
+<h3>📄 Invoice Accounting</h3>
+<p>Structured invoice validation & processing.</p>
+</div>
+
+<div class="card">
+<h3>📑 PDF to Excel</h3>
+<p>Convert invoices into structured Excel automatically.</p>
+</div>
+
+<div class="card">
+<h3>⚙️ Custom Excel Automation</h3>
+<p>Tailored tools for your reporting needs.</p>
+</div>
+
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+© 2026 Manoj AI Automation | Intelligent Automation Platform
+</div>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/8884019189" class="whatsapp">💬 Chat</a>
+
+<script>
+function uploadFile(){
+    let file = document.getElementById("fileInput").files[0];
+    let status = document.getElementById("status");
+
+    if(!file){
+        status.innerText = "Please select a file";
+        return;
+    }
+
+    status.innerText = "Processing... please wait";
+
+    let formData = new FormData();
+    formData.append("file", file);
+
+    fetch("https://YOUR_RENDER_URL/upload",{
+        method:"POST",
+        body:formData
+    })
+    .then(response=>{
+        if(!response.ok){
+            throw new Error("Server error");
+        }
+        return response.blob();
+    })
+    .then(blob=>{
+        let url = window.URL.createObjectURL(blob);
+        let a = document.createElement("a");
+        a.href = url;
+        a.download = "processed.xlsx";
+        a.click();
+
+        status.innerText = "✅ File processed successfully";
+    })
+    .catch(()=>{
+        status.innerText = "❌ Error processing file";
+    });
+}
+</script>
+
+</body>
+</html>
